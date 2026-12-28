@@ -1,6 +1,6 @@
 /* Same-origin classroom files only. Chat, recordings, requests to external services
    and private data never enter this cache. A new build receives its own namespace. */
-const CACHE='qczml-a73ae769b2192c00', scope=self.registration.scope;
+const CACHE='qczml-3bfdd339063a8b4a', scope=self.registration.scope;
 const home=new URL('./',scope).href;
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const c=await caches.open(CACHE);
