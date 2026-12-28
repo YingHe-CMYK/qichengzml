@@ -1,6 +1,6 @@
 /* Same-origin classroom files only. Chat, recordings, requests to external services
    and private data never enter this cache. A new build receives its own namespace. */
-const CACHE='qczml-3b3b0046ae39b3ee', scope=self.registration.scope;
+const CACHE='qczml-df1e8d28f991ddab', scope=self.registration.scope;
 const home=new URL('./',scope).href;
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const c=await caches.open(CACHE);
@@ -59,3 +59,13 @@ self.addEventListener('message',e=>{
   try{const c=await caches.open(CACHE);if(!await c.match(url))await c.add(url)}catch{}
  })))
 });
+self.addEventListener('push',e=>e.waitUntil(self.registration.showNotification('Martin · 到时间啦',{body:'좋은 아침! 点开查看床头闹钟。',tag:'martin-wake',icon:new URL('icon-192.png',scope).href})))
+self.addEventListener('notificationclick',e=>{
+ e.notification.close()
+ e.waitUntil((async()=>{
+ for(const c of await self.clients.matchAll({type:'window'})){
+ if(c.url.startsWith(scope)){await c.focus();c.postMessage({wake:true});return}
+ }
+ await self.clients.openWindow(home+'#wake')
+ })())
+})
